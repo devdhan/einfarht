@@ -1,4 +1,4 @@
-import 'package:einfarht/features/homescreen/presentation/home_screen.dart';
+import 'package:einfarht/features/home/presentation/home_screen.dart';
 // import 'package:einfarht/ui/screens/sos/emergency_two.dart';
 import 'package:einfarht/commons/my_button.dart';
 import 'package:flutter/material.dart';
