@@ -1,5 +1,4 @@
-import 'package:einfarht/features/onboarding/presentation/onboard_one.dart';
-import 'package:einfarht/features/onboarding/presentation/splash_screen.dart';
+import 'package:einfarht/core/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -11,8 +10,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: SplashScreen(),
+    return MaterialApp.router(
+      routerConfig: AppRoutes.router,
     );
   }
 }
