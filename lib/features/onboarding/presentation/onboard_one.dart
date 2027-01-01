@@ -1,5 +1,8 @@
+import 'package:einfarht/core/themes/app_colors.dart';
+import 'package:einfarht/core/themes/app_typography.dart';
 import 'package:einfarht/features/onboarding/presentation/onboard_two.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class OnboardOne extends StatelessWidget {
   const OnboardOne({super.key});
@@ -13,78 +16,53 @@ class OnboardOne extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-            onPressed: () {},
-            icon: const Icon(
-              Icons.chevron_left_sharp,
-              size: 40,
-              color: Colors.black,
-            )),
-      ),
-      body: Center(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const SizedBox(
-              height: 50.0,
-            ),
-            Image.asset('assets/requestride.png'),
-            const SizedBox(
-              height: 50.0,
-            ),
-            const Text(
-              'Request Ride',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 25,
-                  color: Color(0xFF262628)),
-            ),
-            const SizedBox(
-              height: 15.0,
-            ),
-            const Text(
-              'Request a ride get picked up by\n a nearby community driver',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w400,
-                  fontSize: 15,
-                  color: Color(0xFF262628)),
-            ),
-            const SizedBox(
-              height: 50.0,
-            ),
-            ElevatedButton(
-              onPressed: () => confirmdriver(context),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF5470F2),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 80, vertical: 15),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsetsGeometry.symmetric(horizontal: 10.0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const SizedBox(
+                height: 10.0,
+              ),
+              const Align(
+                alignment: Alignment.centerRight,
+                child: Text(
+                  'Skip',
+                  style: AppTypography.subHeadLg,
                 ),
               ),
-              child: const Text(
-                'Next',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontFamily: 'Poppins',
-                  fontWeight: FontWeight.w800,
+              const SizedBox(
+                height: 70.5,
+              ),
+              SvgPicture.asset('assets/svgs/Anywhere_you_are.svg'),
+              const SizedBox(
+                height: 44.0,
+              ),
+              Text(
+                'Anywhere you are',
+                style: AppTypography.titleMd
+                    .copyWith(color: AppColors.contentPrimary),
+              ),
+              const SizedBox(
+                height: 12.0,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 46.0),
+                child: Text(
+                  'Sell houses easily with the help of Listenoryx and to make this line big I am writing more.',
+                  textAlign: TextAlign.center,
+                  style: AppTypography.subHeadSm
+                      .copyWith(color: AppColors.gray400),
                 ),
               ),
-            ),
-            const Spacer(),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 30.0),
-              child: Image.asset('assets/slide1.png'),
-            )
-          ],
+              const Spacer(),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 92.0),
+                child: Image.asset('assets/slide1.png'),
+              )
+            ],
+          ),
         ),
       ),
     );
