@@ -48,13 +48,16 @@ class _OnboardingState extends State<Onboarding> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () => _goTo(_pages.length - 1),
-                child: Text('Skip',
-                    style: AppTypography.subHeadLg
-                        .copyWith(color: AppColors.contentSecondary)),
+            Padding(
+              padding: const EdgeInsets.only(right: 10.0),
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: () => _goTo(_pages.length - 1),
+                  child: Text('Skip',
+                      style: AppTypography.subHeadLg
+                          .copyWith(color: AppColors.contentSecondary)),
+                ),
               ),
             ),
             Expanded(
